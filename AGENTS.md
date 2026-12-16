@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the KCR Metal profile as one `/` route with URL-driven tabs and product filters; shared profile chrome lives in `company-profile.tsx`, while each tab owns its content component.
+- Use the supplied screenshot-derived CDN assets and the semantic colors in `src/styles.css`; do not substitute stock imagery or introduce a different visual theme.
