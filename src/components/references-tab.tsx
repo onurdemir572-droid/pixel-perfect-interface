@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { references } from "@/lib/company-data";
+import { CardModule } from "@/components/card-module";
 
 export function ReferencesTab() {
   return (
@@ -8,7 +9,7 @@ export function ReferencesTab() {
       <p className="mt-0.5 text-[18px]">Tamamladığımız seçili projelerden örnekler.</p>
       <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {references.map((reference) => (
-          <article key={reference.title} className="overflow-hidden rounded-lg border border-border bg-card">
+          <CardModule key={reference.title} title={reference.title} image={reference.image} description={reference.city} details={<p>{reference.description}</p>} className="overflow-hidden rounded-lg border border-border bg-card">
             <img src={reference.image} alt={reference.title} width={reference.width} height={reference.height} loading="lazy" className="aspect-[1.88] w-full object-cover" />
             <div className="p-4">
               <h3 className="text-[23px] font-extrabold leading-tight tracking-[-0.025em] max-2xl:text-[20px]">{reference.title}</h3>
@@ -18,7 +19,7 @@ export function ReferencesTab() {
               </p>
               <p className="mt-2 text-[16px] leading-[1.4]">{reference.description}</p>
             </div>
-          </article>
+          </CardModule>
         ))}
       </div>
     </section>

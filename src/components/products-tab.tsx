@@ -5,6 +5,7 @@ import { products } from "@/lib/company-data";
 import { filterProducts } from "@/lib/product-filter";
 import { QuoteLink, WhatsAppLink } from "@/components/company-actions";
 import { cn } from "@/lib/utils";
+import { CardModule } from "@/components/card-module";
 
 const categories = [["Kutu Profiller", 24], ["IPE / HEA Profiller", 16], ["Sac Levhalar", 12], ["Boru Profiller", 18]] as const;
 const materials = [["S235", 28], ["S275", 18], ["S355", 14], ["Galvanizli", 10]] as const;
@@ -102,7 +103,7 @@ export function ProductsTab() {
         {filteredProducts.length ? (
           <div className={cn("grid gap-4", view === "list" ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4")}>
             {filteredProducts.map((product, index) => (
-              <article key={product.name} className={cn("overflow-hidden rounded-lg border border-border bg-card p-3 shadow-xs", view === "list" && "sm:grid sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-5")}>
+              <CardModule key={product.name} title={product.name} image={product.image} description="Ürün bilgileri ve teklif seçenekleri" details={<dl className="grid grid-cols-[auto_1fr] gap-x-5"><dt className="text-muted-foreground">Kategori</dt><dd>{product.category}</dd><dt className="text-muted-foreground">Malzeme</dt><dd>{product.material}</dd><dt className="text-muted-foreground">Stok durumu</dt><dd>{product.inStock ? "Stokta var" : "Stokta yok"}</dd></dl>} className={cn("overflow-hidden rounded-lg border border-border bg-card p-3 shadow-xs", view === "list" && "sm:grid sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-5")}>
                 <img src={product.image} alt={product.name} width={268} height={163} loading={index < 4 ? "eager" : "lazy"} className={cn("aspect-[1.64] w-full rounded-md object-cover", view === "list" && "sm:h-full")} />
                 <div className={cn(view === "list" && "flex flex-col justify-center")}>
                   <h3 className="mt-2 min-h-[22px] text-[17px] font-bold leading-[1.25] tracking-[-0.02em] max-2xl:text-[15px]">{product.name}</h3>
@@ -115,7 +116,7 @@ export function ProductsTab() {
                     <WhatsAppLink subject={product.name} className="h-[33px] gap-1.5 px-2 text-[14px] max-2xl:text-[11px] [&_span:first-child]:size-[20px]" />
                   </div>
                 </div>
-              </article>
+              </CardModule>
             ))}
           </div>
         ) : (
