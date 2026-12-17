@@ -66,7 +66,7 @@ export function DocumentsTab() {
         open={selectedDocument !== null}
         onOpenChange={(open) => { if (!open) setSelectedDocument(null); }}
         title={selectedDocument?.name ?? "Belge bilgisi"}
-        description="Bu belge KCR Metal’in firma doğrulama kayıtlarında yer almaktadır. Kişisel ve hassas bilgiler güvenlik amacıyla gösterilmez."
+        description="Burada referans tasarımdaki belge bilgisi gösterilmektedir. Belgenin asıl dosyası henüz eklenmemiştir."
       >
         {selectedDocument ? (
           <div className="rounded-lg border border-border bg-secondary/60 p-4">
@@ -77,7 +77,7 @@ export function DocumentsTab() {
                 {selectedDocument.status}
               </span>
             </div>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">Belgenin doğrulanmış ayrıntılarını talep etmek için KCR Metal ile doğrudan iletişime geçebilirsiniz.</p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">Belgenin ayrıntılarını talep etmek için KCR Metal ile doğrudan iletişime geçebilirsiniz.</p>
             <a href={`mailto:kcrmetal@gmail.com?subject=${encodeURIComponent(`${selectedDocument.name} bilgi talebi`)}`} className="mt-4 inline-flex rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover">Belge bilgisi talep et</a>
           </div>
         ) : null}

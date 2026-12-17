@@ -36,14 +36,14 @@ export function CompanyProfile() {
       <section aria-label="KCR Metal firma özeti" className="grid grid-cols-1 gap-5 min-[1181px]:grid-cols-[31%_minmax(0,1fr)]">
         <div className={`relative overflow-hidden rounded-xl border border-border bg-card shadow-xs ${compactSummary ? "h-[362px]" : "h-[370px]"}`}>
           <div className="flex items-start gap-[18px] p-5 max-2xl:gap-3">
-            <div className="flex h-[124px] w-[122px] shrink-0 flex-col items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_oklch(0.2_0.02_250_/_8%)] max-2xl:h-[112px] max-2xl:w-[104px]">
+            <div className="flex h-[124px] w-[122px] shrink-0 flex-col items-center justify-center rounded-xl bg-card shadow-[0_2px_8px_oklch(0.2_0.02_250_/_8%)] max-2xl:h-[112px] max-2xl:w-[104px]">
               <span className="text-[32px] font-black leading-none tracking-tight max-2xl:text-[28px]">KCR</span>
               <span className="mt-2 text-[15px] font-medium tracking-[0.28em] max-2xl:text-[13px]">METAL</span>
             </div>
             <div className="min-w-0 pt-1">
               <div className="flex items-center gap-2">
                 <h1 className="truncate text-[30px] font-extrabold leading-9 tracking-[-0.03em] max-2xl:text-[25px]">KCR Metal</h1>
-                <BadgeCheck className="size-[25px] shrink-0 fill-primary text-white" strokeWidth={1.8} aria-label="Onaylı firma" />
+                <BadgeCheck className="size-[25px] shrink-0 fill-card text-primary" strokeWidth={1.8} aria-label="Onaylı firma" />
               </div>
               <p className="mt-1 whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] max-2xl:text-[12px]">Çelik Profil · Metal Tedarik · Konstrüksiyon</p>
               <div className="mt-2 flex items-center gap-1.5 whitespace-nowrap text-[14px] max-2xl:text-[12px]">
@@ -89,7 +89,7 @@ export function CompanyProfile() {
 
         <div className="min-w-0">
           <div className={`overflow-hidden rounded-xl bg-secondary ${compactSummary ? "h-[249px]" : "h-[251px]"}`}>
-            <img key={hero.src} src={hero.src} alt={hero.alt} width={1017} height={251} fetchPriority="high" className="size-full animate-in fade-in-0 object-cover duration-300" />
+            <img key={hero.src} src={hero.src} alt={hero.alt} width={1017} height={251} fetchPriority="high" className="size-full object-cover" />
           </div>
           <div className="mt-[15px] grid grid-cols-5 gap-[15px]">
             {galleryImages.slice(1).map((image, index) => (
@@ -110,7 +110,7 @@ export function CompanyProfile() {
       </section>
 
       <nav aria-label="Firma profili sekmeleri" className="mt-4 overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
-        <div className="grid h-[48px] min-w-[720px] grid-cols-5">
+        <div className="grid h-[48px] min-w-[900px] grid-cols-[165px_175px_170px_250px_175px]">
           {tabs.map((item) => {
             const label = item.id === "belgeler" && (activeTab === "belgeler" || activeTab === "hizmetler") ? "Firma Belgeleri" : item.label;
             const active = item.id === activeTab;

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronUp, Grid2X2, List, Search } from "lucide-react";
 import { products } from "@/lib/company-data";
+import { filterProducts } from "@/lib/product-filter";
 import { QuoteLink, WhatsAppLink } from "@/components/company-actions";
 import { cn } from "@/lib/utils";
 
@@ -33,13 +34,7 @@ export function ProductsTab() {
   const selectedStock = selectedValues(stock);
   const normalizedQuery = q.trim().toLocaleLowerCase("tr-TR");
 
-  const filteredProducts = products.filter((product) => {
-    if (normalizedQuery && !product.name.toLocaleLowerCase("tr-TR").includes(normalizedQuery)) return false;
-    if (selectedCategories.length && !selectedCategories.includes(product.category)) return false;
-    if (selectedMaterials.length && !selectedMaterials.includes(product.material)) return false;
-    if (selectedStock.length && !selectedStock.includes(product.inStock ? "var" : "yok")) return false;
-    return true;
-  });
+  const filteredProducts = filterProducts(products, { q, categories: categoryParam, materials: materialParam, stock });
 
   const hasFilters = Boolean(normalizedQuery || selectedCategories.length || selectedMaterials.length || selectedStock.join(",") !== "var");
 
@@ -95,10 +90,10 @@ export function ProductsTab() {
             <span className="border-l border-border pl-5 text-[16px] text-muted-foreground">{hasFilters ? filteredProducts.length : 64} ürün</span>
           </div>
           <div className="flex overflow-hidden rounded-md border border-border" aria-label="Görünüm seçimi">
-            <button type="button" onClick={() => void navigate({ to: ".", search: (previous) => ({ ...previous, view: "grid" }) })} aria-label="Izgara görünümü" aria-pressed={view !== "list"} className={cn("flex size-[36px] items-center justify-center transition-colors", view !== "list" ? "bg-primary text-white" : "bg-card hover:bg-secondary")}>
+            <button type="button" onClick={() => void navigate({ to: ".", search: (previous) => ({ ...previous, view: "grid" }) })} aria-label="Izgara görünümü" aria-pressed={view !== "list"} className={cn("flex size-[36px] items-center justify-center transition-colors", view !== "list" ? "bg-primary text-primary-foreground" : "bg-card hover:bg-secondary")}>
               <Grid2X2 className="size-5" />
             </button>
-            <button type="button" onClick={() => void navigate({ to: ".", search: (previous) => ({ ...previous, view: "list" }) })} aria-label="Liste görünümü" aria-pressed={view === "list"} className={cn("flex size-[36px] items-center justify-center border-l border-border transition-colors", view === "list" ? "bg-primary text-white" : "bg-card hover:bg-secondary")}>
+            <button type="button" onClick={() => void navigate({ to: ".", search: (previous) => ({ ...previous, view: "list" }) })} aria-label="Liste görünümü" aria-pressed={view === "list"} className={cn("flex size-[36px] items-center justify-center border-l border-border transition-colors", view === "list" ? "bg-primary text-primary-foreground" : "bg-card hover:bg-secondary")}>
               <List className="size-5" />
             </button>
           </div>

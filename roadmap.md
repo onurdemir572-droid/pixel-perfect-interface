@@ -1,6 +1,7 @@
 # KCR Metal firma profili
 
-- [ ] Ortak üst menü, firma kartı ve fotoğraf galerisini referansa göre oluştur.
-- [ ] Ürünler, Hizmetler, Referanslar, Firma Belgeleri ve Hakkımızda sekmelerini oluştur.
-- [ ] Arama, filtre, görünüm ve iletişim bağlantılarını çalışır duruma getir.
-- [ ] Tarayıcıda görsel ve etkileşim kontrollerini tamamla.
+- [x] Ortak üst menü, firma kartı ve fotoğraf galerisini referansa göre oluştur.
+- [x] Ürünler, Hizmetler, Referanslar, Firma Belgeleri ve Hakkımızda sekmelerini oluştur.
+- [x] Arama, filtre, görünüm ve iletişim bağlantılarını çalışır duruma getir.
+- [x] Tarayıcıda görsel ve etkileşim kontrollerini tamamla.
+- [ ] Gerçek belge dosyaları ve tam ürün kataloğu: kullanıcıdan dosyalar bekleniyor; mevcut görünüm referans örneklerini kullanıyor.
